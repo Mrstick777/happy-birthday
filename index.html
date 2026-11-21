@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Славіку — з днем народження</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #101713;
+  --card: #19241d;
+  --text: #f3eee4;
+  --muted: #aaa99e;
+  --gold: #d5a45f;
+  --line: #344038;
+}
+
+[data-theme="light"] {
+  --bg: #f1ede4;
+  --card: #fffaf0;
+  --text: #18231c;
+  --muted: #696d62;
+  --gold: #95642d;
+  --line: #d8d0c2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.6;
+  transition: .3s;
+}
+
+button, a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: min(1150px, 90%);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font: 600 27px "Playfair Display";
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.icon-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 90vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  padding: 65px 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.age {
+  font: 500 clamp(90px, 12vw, 145px)/1 "Playfair Display";
+  color: var(--gold);
+  margin: 25px 0;
+}
+
+h1 {
+  font: 500 clamp(48px, 6vw, 76px)/1 "Playfair Display";
+}
+
+h1 em {
+  color: var(--gold);
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 420px;
+  margin: 25px 0 30px;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 22px;
+  border: 1px solid var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: #171b15;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+/* MAIN PHOTO */
+
+.hero-image {
+  height: 570px;
+  position: relative;
+}
+
+.hero-image::before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 1px solid var(--gold);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 100px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-title h2 {
+  font: 500 clamp(38px, 5vw, 55px) "Playfair Display";
+  margin: 12px 0;
+}
+
+.section-title p {
+  color: var(--muted);
+}
+
+.kicker {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* LETTER */
+
+.letter-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 70px;
+}
+
+.letter-side h2 {
+  font: 500 65px "Playfair Display";
+  color: var(--gold);
+}
+
+.letter-side p {
+  color: var(--muted);
+}
+
+.letter {
+  background: var(--card);
+  padding: 45px;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 50px #0002;
+}
+
+.greeting {
+  font: italic 34px "Playfair Display";
+  color: var(--gold);
+  margin-bottom: 25px;
+}
+
+.letter p:not(.greeting) {
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 13px;
+}
+
+.photo {
+  grid-column: span 4;
+  height: 300px;
+  overflow: hidden;
+  background: var(--card);
+  border: 0;
+}
+
+.photo:nth-child(1),
+.photo:nth-child(4) {
+  grid-column: span 5;
+}
+
+.photo:nth-child(2),
+.photo:nth-child(3) {
+  grid-column: span 7;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.photo:hover img {
+  transform: scale(1.07);
+}
+
+/* CANDLES */
+
+.candles-section {
+  background: var(--card);
+}
+
+.candles {
+  display: flex;
+  justify-content: center;
+  gap: 75px;
+  flex-wrap: wrap;
+  margin: 50px 0 30px;
+}
+
+.candle {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.wax {
+  height: 110px;
+  width: 22px;
+  background: linear-gradient(
+    90deg,
+    #b9a98d,
+    #f5e8cf,
+    #b9a98d
+  );
+  position: relative;
+  border-radius: 4px;
+}
+
+.flame {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 18px;
+  height: 28px;
+  background: radial-gradient(
+    ellipse,
+    #fff7d5,
+    #f3b34e,
+    #dc7130
+  );
+  border-radius: 50% 50% 40% 40%;
+  transform: translateX(-50%) scale(0);
+  transition: 6s;
+}
+
+.candle.lit .flame {
+  transform: translateX(-50%) scale(1);
+  animation: flicker 1s infinite alternate;
+}
+
+@keyframes flicker {
+  to {
+    transform: translateX(-50%) scale(1.1) rotate(5deg);
+  }
+}
+
+.candle:hover {
+  color: var(--gold);
+}
+
+.wish-text {
+  text-align: center;
+  color: var(--gold);
+  font: italic 22px "Playfair Display";
+  min-height: 35px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 55px 0;
+  text-align: center;
+}
+
+footer p {
+  color: var(--gold);
+  font: italic 28px "Playfair Display";
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #050806ed;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.close {
+  position: absolute;
+  right: 25px;
+  top: 20px;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 24px;
+}
+
+/* MOBILE */
+
+@media(max-width: 760px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .hero-image {
+    height: 430px;
+    order: -1;
+    margin-right: 12px;
+  }
+
+  .age {
+    font-size: 100px;
+  }
+
+  h1 {
+    font-size: 55px;
+  }
+
+  .letter-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .letter {
+    padding: 28px;
+  }
+
+  .photo,
+  .photo:nth-child(n) {
+    grid-column: span 6;
+    height: 210px;
+  }
+
+  .photo:nth-child(3) {
+    grid-column: span 12;
+  }
+
+  section {
+    padding: 70px 0;
+  }
+
+  .candles {
+    gap: 35px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo">Найкращий батько<span>.</span></a>
+
+    <nav class="nav-links">
+      <a href="#letter">ПРИВІТАННЯ</a>
+      <a href="#gallery">ФОТО</a>
+      <a href="#candles">ПОБАЖАННЯ</a>
+    </nav>
+
+    <div class="controls">
+      <button class="icon-btn" id="musicBtn">♫</button>
+      <button class="icon-btn" id="themeBtn">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+
+  <div class="container hero">
+
+    <div>
+      <div class="eyebrow">Особливий день</div>
+
+      <div class="age">41</div>
+
+      <h1>
+        З днем<br>
+        народження,<br>
+        <em>Татусю</em>
+      </h1>
+
+      <p class="lead">
+        Бажаю міцного здоров’я, спокою вдома,
+        гарних доріг і більше моментів,
+        які хочеться запам’ятати.
+      </p>
+
+      <div class="buttons">
+        <a href="#letter" class="btn btn-primary">
+          Прочитати привітання
+        </a>
+
+        <a href="#gallery" class="btn">
+          Наші моменти
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img src="photos/main.jpg" alt="Фото Славіка">
+    </div>
+
+  </div>
+
+  <!-- LETTER -->
+
+  <section id="letter">
+    <div class="container letter-grid">
+
+      <div class="letter-side">
+        <div class="kicker">Від щирого серця</div>
+        <h2>Для тата.</h2>
+        <p>Кілька слів, які хочеться сказати сьогодні.</p>
+      </div>
+
+      <article class="letter">
+
+        <div class="greeting">Тату,</div>
+
+        <p>
+          Мені не треба довго пояснювати,
+          хто ти для мене. Просто хочу,
+          щоб у свій день ти це прочитав.
+        </p>
+
+        <p>
+          Бажаю тобі здоров’я, сил і спокою.
+          Нехай удома завжди буде тепло,
+          поруч будуть рідні люди,
+          а в житті вистачає часу на те,
+          що справді приносить радість.
+        </p>
+
+        <p>
+          Дякую, що ти мій тато.
+          Я тебе люблю. З днем народження!
+        </p>
+
+      </article>
+
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+
+  <section id="gallery">
+    <div class="container">
+
+      <div class="section-title">
+        <div class="kicker">Наші спогади</div>
+        <h2>Особливі моменти</h2>
+        <p>Фотографії, за якими стоять цілі історії.</p>
+      </div>
+
+      <div class="gallery">
+
+        <button class="photo">
+          <img src="photos/together.jpg" alt="Разом">
+        </button>
+
+        <button class="photo">
+          <img src="photos/lake.jpg" alt="Озеро">
+        </button>
+
+        <button class="photo">
+          <img src="photos/ridge.jpg" alt="Гори">
+        </button>
+
+        <button class="photo">
+          <img src="photos/pines.jpg" alt="Ліс">
+        </button>
+
+        <button class="photo">
+          <img src="photos/catch-night.jpg" alt="Вечір">
+        </button>
+
+        <button class="photo">
+          <img src="photos/catch-van.jpg" alt="Подорож">
+        </button>
+
+        <button class="photo">
+          <img src="photos/home.jpg" alt="Вдома">
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CANDLES -->
+
+  <section id="candles" class="candles-section">
+
+    <div class="container">
+
+      <div class="section-title">
+        <div class="kicker">Загадай бажання</div>
+        <h2>За тебе, Славіку</h2>
+        <p>Запали кожну свічку та прочитай побажання.</p>
+      </div>
+
+      <div class="candles">
+
+        <button class="candle" data-wish="Міцного здоров’я та сил!">
+          <span class="wax"><i class="flame"></i></span>
+          <span>Здоров’я</span>
+        </button>
+
+        <button class="candle" data-wish="Миру та спокою у твоєму домі!">
+          <span class="wax"><i class="flame"></i></span>
+          <span>Спокій</span>
+        </button>
+
+        <button class="candle" data-wish="Ще багато щасливих років попереду!">
+          <span class="wax"><i class="flame"></i></span>
+          <span>Щасливі роки</span>
+        </button>
+
+      </div>
+
+      <p class="wish-text" id="wishText">
+        Натисни на свічку
+      </p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>З любов’ю — твої рідні.</p>
+    <br>
+    <small>З днем народження, тату · 41</small>
+  </div>
+</footer>
+
+<!-- PHOTO VIEWER -->
+
+<div class="lightbox" id="lightbox">
+  <button class="close" id="closeBtn">×</button>
+  <img id="bigPhoto" alt="Збільшене фото">
+</div>
+
+<audio id="music" src="music/song.mp3" loop></audio>
+
+<script>
+
+/* THEME */
+
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+
+  const html = document.documentElement;
+
+  if (html.dataset.theme === "dark") {
+    html.dataset.theme = "light";
+    themeBtn.textContent = "☼";
+  } else {
+    html.dataset.theme = "dark";
+    themeBtn.textContent = "◐";
+  }
+
+});
+
+/* MUSIC */
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click", () => {
+
+  if (music.paused) {
+
+    music.play().then(() => {
+      musicBtn.style.color = "var(--gold)";
+    }).catch(() => {
+      alert("Додай свій файл music/song.mp3");
+    });
+
+  } else {
+
+    music.pause();
+    musicBtn.style.color = "";
+
+  }
+
+});
+
+/* GALLERY */
+
+const lightbox = document.getElementById("lightbox");
+const bigPhoto = document.getElementById("bigPhoto");
+
+document.querySelectorAll(".photo").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    const img = button.querySelector("img");
+
+    bigPhoto.src = img.src;
+    lightbox.classList.add("open");
+
+  });
+
+});
+
+document.getElementById("closeBtn").addEventListener("click", () => {
+  lightbox.classList.remove("open");
+});
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) {
+    lightbox.classList.remove("open");
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    lightbox.classList.remove("open");
+  }
+});
+
+/* CANDLES */
+
+const candles = document.querySelectorAll(".candle");
+const wishText = document.getElementById("wishText");
+
+candles.forEach(candle => {
+
+  candle.addEventListener("click", () => {
+
+    candle.classList.toggle("lit");
+
+    if (candle.classList.contains("lit")) {
+      wishText.textContent = candle.dataset.wish;
+    } else {
+      wishText.textContent = "Можеш запалити свічку знову";
+    }
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
